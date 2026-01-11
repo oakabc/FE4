@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exam Access</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.5;
+      background: #fafafa;
+    }
+    .card {
+      max-width: 560px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { margin: 0 0 16px; color: #333; }
+    label { display: block; margin: 12px 0 8px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+    button {
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #fff;
+      color: #111;
+      border: 1px solid #bbb;
+    }
+    .msg { margin-top: 12px; min-height: 22px; }
+    .ok { color: #0a7a0a; }
+    .bad { color: #b00020; }
+    .hidden { display: none; }
+
+    .linkbox {
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px dashed #bbb;
+      border-radius: 12px;
+      background: #fcfcfc;
+    }
+    a.buttonlink {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .hint { font-size: 13px; color: #666; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Exam Access</h1>
+    <p>Please enter the password to reveal the exam link.</p>
+
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="off" placeholder="Enter password" />
+
+    <div class="row">
+      <button id="btn" type="button">Unlock</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+
+    <div id="message" class="msg"></div>
+
+    <div id="linkBox" class="linkbox hidden">
+      <div><strong>Exam link is unlocked.</strong></div>
+      <a
+        id="examLink"
+        class="buttonlink"
+        href="https://forms.gle/n9ZbWFWBubHv66VB7"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Exam
+      </a>
+      <div class="hint">
+        If the button does not open, copy and paste this URL:
+        <div><code>https://forms.gle/n9ZbWFWBubHv66VB7</code></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIG (change password here) ======
+    const PASSWORD = "PIM2026";
+    // =========================================
+
+    const pwEl = document.getElementById("pw");
+    const btnEl = document.getElementById("btn");
+    const resetEl = document.getElementById("reset");
+    const msgEl = document.getElementById("message");
+    const linkBoxEl = document.getElementById("linkBox");
+
+    function setMessage(text, ok) {
+      msgEl.textContent = text;
+      msgEl.className = "msg " + (ok ? "ok" : "bad");
+    }
+
+    function unlock() {
+      const entered = pwEl.value;
+      if (entered === PASSWORD) {
+        linkBoxEl.classList.remove("hidden");
+        setMessage("Password accepted. You may open the exam now.", true);
+        pwEl.value = "";
+      } else {
+        linkBoxEl.classList.add("hidden");
+        setMessage("Incorrect password. Please try again.", false);
+        pwEl.select();
+      }
+    }
+
+    function reset() {
+      pwEl.value = "";
+      linkBoxEl.classList.add("hidden");
+      msgEl.textContent = "";
+      msgEl.className = "msg";
+      pwEl.focus();
+    }
+
+    btnEl.addEventListener("click", unlock);
+    resetEl.addEventListener("click", reset);
+    pwEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    // Optional: focus cursor into the password field on load
+    pwEl.focus();
+  </script>
+</body>
+</html>
